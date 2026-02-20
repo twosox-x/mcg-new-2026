@@ -1,0 +1,157 @@
+PROJECT:
+Redesign the official website for MCG Career College to feel modern, premium, professional, and sophisticated.
+The institution is a private career college. The design must reflect:
+Trust
+Academic credibility
+Career outcomes
+Professional excellence
+Premium education
+This is NOT a startup.
+This is NOT playful.
+This is NOT generic template design.
+It must feel like a top-tier Canadian private institution.
+🎨 BRAND SYSTEM (MANDATORY)
+Use the freshly updated brand system:
+Primary Colors:
+Deep Teal: #0E6B64
+Premium Orange: #F5A623
+Black: #111111
+White: #FFFFFF
+Design Rules:
+Use white backgrounds generously
+Use deep teal for sections, headers, and structure
+Use orange ONLY as a refined accent (buttons, highlights, underline bars)
+Avoid gradients unless extremely subtle
+No loud effects
+No stock-template feeling
+Typography:
+Headings: Elegant modern sans-serif (e.g., Inter, Satoshi, or similar)
+Subheadings: Medium weight
+Body: Clean and readable
+Generous spacing
+Strong typographic hierarchy
+🏛 DESIGN DIRECTION
+The site must feel:
+Clean and structured
+Confident
+Institutional
+Airy
+Grid-based
+Premium
+Minimal but not empty
+Avoid:
+Over-rounded elements
+Cartoonish icons
+Excessive animations
+Cheap UI effects
+Busy layouts
+Use:
+Strong grid alignment
+Large section padding
+Subtle dividers
+Clean card layouts
+High-quality imagery placeholders
+🧱 SITE STRUCTURE TO REDESIGN
+1️⃣ Homepage
+Hero Section
+Strong headline about career-focused education
+Subheadline about industry-ready programs
+Primary CTA: Apply Now
+Secondary CTA: Explore Programs
+Clean background (white or deep teal)
+Logo in navbar
+Elegant navigation bar
+Hero must feel prestigious and confident.
+Programs Overview Section
+Grid of program categories
+Clean card layout
+Subtle hover states
+Orange underline accents
+Why MCG Section
+3–5 pillars:
+Career-Focused Education
+Industry-Experienced Faculty
+Modern Facilities
+Student Support
+Structured layout
+Minimal icons
+Outcomes Section
+Stats (but realistic)
+Employment rate
+Graduate success
+Industry partnerships
+Elegant typography > flashy graphics.
+Campus / Community Section
+Image + text split layout
+Deep teal background variation
+CTA Section
+Deep teal background
+White text
+Orange primary button
+Strong call to action to apply.
+2️⃣ Programs Page
+Clean filterable grid
+Premium layout
+Clear typography hierarchy
+No clutter
+Each program card includes:
+Title
+Duration
+Short summary
+Learn More button
+3️⃣ Individual Program Page
+Structure:
+Hero with program name
+Overview
+Curriculum breakdown
+Career opportunities
+Admission requirements
+CTA to Apply
+Make it structured and elegant.
+4️⃣ About Page
+Institutional tone
+Clean timeline or milestone layout
+Faculty grid (professional photos placeholder)
+Accreditation section
+5️⃣ Contact Page
+Clean form
+Structured layout
+Campus info blocks
+Embedded map placeholder
+💻 TECH REQUIREMENTS
+Modern responsive layout
+Fully mobile optimized
+Clean semantic HTML
+Tailwind or clean CSS structure
+Component-based architecture
+Reusable UI components
+Accessible color contrast
+Optimized performance
+🧠 UX PRINCIPLES
+Clear navigation hierarchy
+Prominent Apply button in navbar
+Sticky header
+Clean footer with structured columns
+Logical content flow
+No cognitive overload
+Clear information architecture
+🖼 VISUAL STYLE REFERENCES
+Think:
+Premium Canadian private college
+Executive MBA websites
+Clean Scandinavian UI
+Government-level clarity
+Professional but modern
+🚫 DO NOT
+Do not use generic templates
+Do not overuse orange
+Do not add unnecessary animations
+Do not make it feel like a startup SaaS
+Do not make it look like a cheap WordPress theme
+🎯 FINAL GOAL
+The redesigned site should:
+Instantly communicate credibility
+Feel like a serious educational institution
+Look high-end and structured
+Inspire trust from students and parents
+Increase applications
