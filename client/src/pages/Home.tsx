@@ -27,7 +27,12 @@ export default function Home() {
       <AnimatedBackground />
       
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center pt-20">
+      <section className="relative min-h-[90vh] flex items-center pt-20 overflow-hidden">
+        <motion.div 
+          className="absolute top-20 right-[-10%] w-[40vw] h-[40vw] rounded-full bg-accent/5 blur-3xl -z-10"
+          animate={{ scale: [1, 1.2, 1], rotate: 360 }}
+          transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+        />
         <div className="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
           <motion.div 
             initial={{ opacity: 0, x: -50 }}
@@ -156,8 +161,13 @@ export default function Home() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-20 bg-secondary/50">
-        <div className="container mx-auto px-6">
+      <section className="py-20 bg-secondary/50 relative overflow-hidden">
+        <motion.div 
+          className="absolute -left-20 top-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl"
+          animate={{ x: [0, 100, 0], y: [0, 50, 0] }}
+          transition={{ duration: 15, repeat: Infinity }}
+        />
+        <div className="container mx-auto px-6 relative z-10">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
               { number: "92%", label: "Graduate Employment Rate" },
