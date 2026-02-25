@@ -26,7 +26,7 @@ export default function ProgramDetails() {
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-6xl font-bold font-display mb-6"
+            className="text-4xl md:text-6xl font-bold font-display mb-6 text-white"
           >
             {programTitle}
           </motion.h1>

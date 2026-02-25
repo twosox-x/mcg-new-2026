@@ -4,8 +4,48 @@ import { insertLeadSchema } from "@shared/schema";
 import { useCreateLead } from "@/hooks/use-leads";
 import { z } from "zod";
 import { AnimatedBackground } from "@/components/AnimatedBackground";
-import { motion } from "framer-motion";
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { MapPin, Phone, Mail, Clock, ChevronDown, ChevronUp } from "lucide-react";
+import { useState } from "react";
+
+// Locations data
+const locations = [
+  {
+    name: "Montreal Downtown Campus",
+    address: "123 Education Blvd, Suite 200, Montreal, QC H3B 1A1",
+    phone: "(514) 555-0123",
+    hours: "Mon-Fri, 9am - 5pm EST",
+    mapUrl: "https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=123%20Education%20Blvd%20Montreal%20QC&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
+  },
+  {
+    name: "Laval Campus", 
+    address: "456 College Ave, Laval, QC H7L 4W5",
+    phone: "(450) 555-0145",
+    hours: "Mon-Fri, 9am - 5pm EST",
+    mapUrl: "https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=456%20College%20Ave%20Laval%20QC&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
+  },
+  {
+    name: "Longueuil Campus",
+    address: "789 Learning Street, Longueuil, QC J4K 2M8", 
+    phone: "(450) 555-0189",
+    hours: "Mon-Fri, 9am - 5pm EST",
+    mapUrl: "https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=789%20Learning%20Street%20Longueuil%20QC&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
+  },
+  {
+    name: "West Island Campus",
+    address: "321 Knowledge Road, Dollard-des-Ormeaux, QC H9B 2R3",
+    phone: "(514) 555-0234", 
+    hours: "Mon-Fri, 9am - 5pm EST",
+    mapUrl: "https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=321%20Knowledge%20Road%20Dollard-des-Ormeaux%20QC&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
+  },
+  {
+    name: "South Shore Campus",
+    address: "654 Career Lane, Brossard, QC J4Z 1G9",
+    phone: "(450) 555-0278",
+    hours: "Mon-Fri, 9am - 5pm EST", 
+    mapUrl: "https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=654%20Career%20Lane%20Brossard%20QC&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
+  }
+];
 
 // Add specific validation messages
 const formSchema = insertLeadSchema.extend({
@@ -19,6 +59,7 @@ type FormValues = z.infer<typeof formSchema>;
 
 export default function Contact() {
   const { mutate, isPending } = useCreateLead();
+  const [selectedLocation, setSelectedLocation] = useState(0);
   
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -43,61 +84,79 @@ export default function Contact() {
       <div className="pt-32 pb-24 container mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16">
           
-          {/* Contact Info */}
+          {/* Contact Info & Map Gallery */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="text-4xl md:text-5xl font-bold text-primary mb-6 font-display">Get in Touch</h1>
+            <h1 className="text-4xl md:text-5xl font-bold text-primary mb-6 font-display">Our Locations</h1>
             <p className="text-lg text-muted-foreground mb-12">
-              Have questions about our programs or admissions process? We're here to help. Fill out the form or visit our campus.
+              Visit any of our 5 campuses across Quebec. Each location offers the same quality education and career support.
             </p>
 
-            <div className="space-y-8">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center text-accent shrink-0">
-                  <MapPin size={24} />
-                </div>
-                <div>
-                  <h3 className="font-bold text-lg text-primary mb-1">Visit Campus</h3>
-                  <p className="text-gray-600">123 Education Blvd, Suite 200<br/>Montreal, QC H3B 1A1</p>
-                </div>
+            {/* Collapsible Location Selector */}
+            <div className="space-y-4">
+              <h2 className="text-xl font-bold text-primary mb-4">Select Campus Location</h2>
+              
+              {/* Location Buttons */}
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-6">
+                {locations.map((location: typeof locations[0], index: number) => (
+                  <button
+                    key={index}
+                    onClick={() => setSelectedLocation(index)}
+                    className={`p-3 rounded-lg border-2 transition-all text-sm font-medium ${
+                      selectedLocation === index 
+                        ? 'border-primary bg-primary text-white' 
+                        : 'border-gray-200 hover:border-primary/50 hover:bg-primary/5'
+                    }`}
+                  >
+                    {location.name.split(' ')[0]}
+                  </button>
+                ))}
               </div>
 
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center text-accent shrink-0">
-                  <Phone size={24} />
-                </div>
-                <div>
-                  <h3 className="font-bold text-lg text-primary mb-1">Call Us</h3>
-                  <p className="text-gray-600">(514) 555-0123</p>
-                  <p className="text-sm text-gray-500">Mon-Fri, 9am - 5pm EST</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center text-accent shrink-0">
-                  <Mail size={24} />
-                </div>
-                <div>
-                  <h3 className="font-bold text-lg text-primary mb-1">Email Us</h3>
-                  <p className="text-gray-600">admissions@mcgcollege.com</p>
-                </div>
-              </div>
-            </div>
-            
-            {/* Map Placeholder */}
-            <div className="mt-12 h-64 bg-gray-200 rounded-2xl overflow-hidden shadow-inner">
-               <iframe 
-                width="100%" 
-                height="100%" 
-                frameBorder="0" 
-                scrolling="no" 
-                marginHeight={0} 
-                marginWidth={0} 
-                src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=Montreal%20Canada+(MCG%20College)&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed">
-              </iframe>
+              {/* Selected Location Details */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={selectedLocation}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  transition={{ duration: 0.3 }}
+                  className="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100"
+                >
+                  <div className="h-64">
+                    <iframe 
+                      width="100%" 
+                      height="100%" 
+                      frameBorder="0" 
+                      scrolling="no" 
+                      marginHeight={0} 
+                      marginWidth={0} 
+                      src={locations[selectedLocation].mapUrl}
+                      className="w-full h-full"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <h3 className="text-xl font-bold text-primary mb-2">{locations[selectedLocation].name}</h3>
+                    <div className="space-y-2">
+                      <div className="flex items-start gap-3">
+                        <MapPin size={18} className="text-accent mt-0.5 shrink-0" />
+                        <p className="text-gray-600">{locations[selectedLocation].address}</p>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Phone size={18} className="text-accent shrink-0" />
+                        <p className="text-gray-600">{locations[selectedLocation].phone}</p>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Clock size={18} className="text-accent shrink-0" />
+                        <p className="text-gray-600">{locations[selectedLocation].hours}</p>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
             </div>
           </motion.div>
 

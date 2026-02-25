@@ -84,7 +84,7 @@ export function LeadForm() {
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="text-foreground/80">Program of Interest</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <Select onValueChange={field.onChange} defaultValue={field.value ?? ""}>
                   <FormControl>
                     <SelectTrigger className="h-12 bg-gray-50 border-gray-200 focus:border-primary focus:ring-primary/20 rounded-lg">
                       <SelectValue placeholder="Select a program" />
@@ -109,7 +109,12 @@ export function LeadForm() {
               <FormItem>
                 <FormLabel className="text-foreground/80">Message (Optional)</FormLabel>
                 <FormControl>
-                  <Textarea placeholder="Tell us about your career goals..." className="min-h-[100px] bg-gray-50 border-gray-200 focus:border-primary focus:ring-primary/20 rounded-lg resize-none" {...field} />
+                  <Textarea
+                    placeholder="Tell us about your career goals..."
+                    className="min-h-[100px] bg-gray-50 border-gray-200 focus:border-primary focus:ring-primary/20 rounded-lg resize-none"
+                    {...field}
+                    value={field.value ?? ""}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>

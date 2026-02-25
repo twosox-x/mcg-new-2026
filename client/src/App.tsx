@@ -8,15 +8,16 @@ import { Footer } from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop"; // Helper component needed
 
 import Home from "@/pages/Home";
-import Programs from "@/pages/Programs";
-import ProgramDetails from "@/pages/ProgramDetails";
-import About from "@/pages/About";
-import Contact from "@/pages/Contact";
-import NotFound from "@/pages/not-found";
 
-// ScrollToTop implementation inline for completeness
-import { useEffect } from "react";
+import { Suspense, lazy, useEffect } from "react";
 import { useLocation } from "wouter";
+
+const Programs = lazy(() => import("@/pages/Programs"));
+const ProgramDetails = lazy(() => import("@/pages/ProgramDetails"));
+const About = lazy(() => import("@/pages/About"));
+const Contact = lazy(() => import("@/pages/Contact"));
+const Graduation = lazy(() => import("@/pages/Graduation"));
+const NotFound = lazy(() => import("@/pages/not-found"));
 
 function ScrollHandler() {
   const [pathname] = useLocation();
@@ -32,14 +33,23 @@ function Router() {
       <ScrollHandler />
       <Navbar />
       <main className="flex-grow">
-        <Switch>
-          <Route path="/" component={Home} />
-          <Route path="/programs" component={Programs} />
-          <Route path="/programs/:id" component={ProgramDetails} />
-          <Route path="/about" component={About} />
-          <Route path="/contact" component={Contact} />
-          <Route component={NotFound} />
-        </Switch>
+        <Suspense
+          fallback={
+            <div className="min-h-[60vh] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-full border-4 border-primary/20 border-t-primary animate-spin" />
+            </div>
+          }
+        >
+          <Switch>
+            <Route path="/" component={Home} />
+            <Route path="/programs" component={Programs} />
+            <Route path="/programs/:id" component={ProgramDetails} />
+            <Route path="/about" component={About} />
+            <Route path="/contact" component={Contact} />
+            <Route path="/graduation" component={Graduation} />
+            <Route component={NotFound} />
+          </Switch>
+        </Suspense>
       </main>
       <Footer />
     </div>

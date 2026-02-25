@@ -36,6 +36,8 @@ export default function About() {
               src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1000&auto=format&fit=crop" 
               alt="Team meeting" 
               className="rounded-2xl shadow-2xl"
+              loading="lazy"
+              decoding="async"
             />
           </div>
           <div className="space-y-6">
@@ -75,7 +77,7 @@ export default function About() {
                 <div className="w-24 h-24 bg-white/20 rounded-full mx-auto mb-6 flex items-center justify-center">
                   <GraduationCap className="w-10 h-10 text-accent" />
                 </div>
-                <h3 className="text-xl font-bold mb-1">Dr. Sarah Johnson</h3>
+                <h3 className="text-xl font-bold mb-1 text-white">Dr. Sarah Johnson</h3>
                 <p className="text-accent text-sm mb-4">Head of Business Dept.</p>
                 <p className="text-white/60 text-sm">
                   15+ years of experience in corporate management and educational leadership.

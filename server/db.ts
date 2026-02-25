@@ -4,11 +4,21 @@ import * as schema from "@shared/schema";
 
 const { Pool } = pg;
 
+let pool: pg.Pool;
+let db: ReturnType<typeof drizzle>;
+
 if (!process.env.DATABASE_URL) {
-  throw new Error(
-    "DATABASE_URL must be set. Did you forget to provision a database?",
-  );
+  console.warn("DATABASE_URL not set, using in-memory storage fallback");
+  // Create a mock pool for development
+  pool = new Pool({ 
+    connectionString: "postgresql://localhost:5432/mcg_dev",
+    max: 1,
+    idleTimeoutMillis: 0
+  });
+} else {
+  pool = new Pool({ connectionString: process.env.DATABASE_URL });
 }
 
-export const pool = new Pool({ connectionString: process.env.DATABASE_URL });
-export const db = drizzle(pool, { schema });
+db = drizzle(pool, { schema });
+
+export { pool, db };

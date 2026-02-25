@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight, BookOpen, Users, Trophy, Building2, CheckCircle2 } from "lucide-react";
 import { AnimatedBackground } from "@/components/AnimatedBackground";
+import { GeometricPattern, FloatingParticles, GradientMesh, WavePattern } from "@/components/PatternBackgrounds";
 
 // Animation Variants
 const containerVariants = {
@@ -73,9 +74,16 @@ export default function Home() {
             <div className="relative z-10 rounded-2xl overflow-hidden shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-500">
                {/* Happy student graduating */}
               <img 
-                src="https://pixabay.com/get/gc7dba7cc824bd2b6252722cb033d74a14eb63f6dfe684885109af9187d0f8678c94096d6ab421ab0dea17c5cd13ba7ce03ad79ee16659e6b1bcda755e25735ba_1280.jpg" 
+                src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200&h=900&fit=crop&crop=center&auto=format&q=80"
                 alt="Students graduating" 
                 className="w-full h-auto object-cover"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                onError={(e) => {
+                  e.currentTarget.src =
+                    "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&h=900&fit=crop&crop=center&auto=format&q=80";
+                }}
               />
             </div>
             {/* Decorative elements */}
@@ -86,7 +94,8 @@ export default function Home() {
       </section>
 
       {/* Programs Overview Grid */}
-      <section className="py-24 bg-white/50 backdrop-blur-sm">
+      <section className="py-24 bg-white/50 backdrop-blur-sm relative overflow-hidden">
+        <FloatingParticles count={15} colors={["#0E6B64", "#F5A623"]} className="absolute inset-0" />
         <div className="container mx-auto px-6">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">Our Featured Programs</h2>
@@ -124,11 +133,12 @@ export default function Home() {
 
       {/* Why MCG Section */}
       <section className="py-24 bg-primary text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        <GeometricPattern variant="triangles" color="#ffffff" opacity={0.08} className="absolute inset-0" />
+        <GradientMesh colors={["#0E6B64", "#F5A623", "#ffffff"]} className="absolute inset-0" />
         <div className="container mx-auto px-6 relative z-10">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
-              <h2 className="text-3xl md:text-5xl font-bold mb-8">Why Choose MCG?</h2>
+              <h2 className="text-3xl md:text-5xl font-bold mb-8 text-white">Why Choose MCG?</h2>
               <div className="space-y-8">
                 {[
                   { title: "Expert Faculty", desc: "Learn from industry professionals with years of real-world experience." },
@@ -154,6 +164,8 @@ export default function Home() {
                 src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=1000&auto=format&fit=crop" 
                 alt="Campus Life" 
                 className="relative rounded-3xl shadow-2xl w-full h-auto object-cover"
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </div>
@@ -162,6 +174,8 @@ export default function Home() {
 
       {/* Stats Section */}
       <section className="py-20 bg-secondary/50 relative overflow-hidden">
+        <WavePattern color="#0E6B64" opacity={0.1} direction="up" className="absolute inset-0" />
+        <GeometricPattern variant="dots" color="#F5A623" opacity={0.08} className="absolute inset-0" />
         <motion.div 
           className="absolute -left-20 top-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl"
           animate={{ x: [0, 100, 0], y: [0, 50, 0] }}
@@ -192,7 +206,9 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24">
+      <section className="py-24 relative overflow-hidden">
+        <GradientMesh colors={["#0E6B64", "#F5A623", "#ffffff"]} className="absolute inset-0" />
+        <FloatingParticles count={25} colors={["#0E6B64", "#F5A623", "#ffffff"]} className="absolute inset-0" />
         <div className="container mx-auto px-6">
           <div className="bg-gradient-to-br from-primary to-primary/90 rounded-3xl p-12 text-center text-white shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/diagonal-stripes.png')] opacity-10"></div>

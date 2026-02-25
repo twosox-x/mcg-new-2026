@@ -9,7 +9,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           {/* Brand Column */}
           <div className="space-y-6">
-            <img src={logo} alt="MCG Career College" className="h-12 bg-white/10 p-2 rounded-lg" />
+            <h3 className="text-2xl font-bold text-white font-display">MCG Career College</h3>
             <p className="text-white/80 text-sm leading-relaxed">
               Empowering students with practical skills and career-focused education. Your future starts here.
             </p>
